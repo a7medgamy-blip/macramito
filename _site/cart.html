@@ -97,7 +97,7 @@
       var total = sub - disc;
       totalsBox.innerHTML =
         '<div class="row"><span>المجموع</span><span>' + MK.money(sub) + '</span></div>' +
-        (disc > 0 ? '<div class="row disc"><span>خصم أول أوردر (' + Math.round(rate * 100) + '٪)</span><span>− ' + MK.money(disc) + '</span></div>' : '') +
+        (disc > 0 ? '<div class="row disc"><span>خصم أول أوردر (' + MK.num(Math.round(rate * 100)) + '٪)</span><span>− ' + MK.money(disc) + '</span></div>' : '') +
         '<div class="row"><span>التوصيل</span><span>بيتفق عليه</span></div>' +
         '<div class="row total"><span>الإجمالي</span><span>' + MK.money(total) + '</span></div>';
     }
