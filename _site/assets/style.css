@@ -230,3 +230,45 @@ html[data-theme="cream"] .panel,html[data-theme="cream"] .orders-item{box-shadow
 html[data-theme="cream"] .brand img{border:1px solid var(--line-strong)}
 html[data-theme="cream"] .pay-card{background:var(--surface-2)}
 html[data-theme="cream"] .gallery .main{border-color:var(--line)}
+
+/* ===== الثيم التراكوتا ===== */
+html[data-theme="terra"]{
+  --bg:#7C4225;
+  --bg-deep:#6B3820;
+  --surface:#8A4C2C;
+  --surface-2:#955333;
+  --surface-3:#9E5A38;
+  --line:rgba(251,243,230,.22);
+  --line-strong:rgba(251,243,230,.34);
+  --terra:#F3D9BE;
+  --terra-light:#FFE8CE;
+  --terra-dim:rgba(251,243,230,.13);
+  --cream:#FBF3E6;
+  --muted:rgba(251,243,230,.80);
+  --muted-2:rgba(251,243,230,.58);
+  --on-terra:#5A2E17;
+  --shadow:0 10px 26px rgba(46,22,10,.32);
+  --head-bg:rgba(107,56,32,.93);
+  --hover:rgba(251,243,230,.12);
+  --text-strong:rgba(251,243,230,.97);
+  --mk-brown:#FBF3E6;
+  --body-bg-image:
+    radial-gradient(120% 60% at 50% 0%,rgba(251,243,230,.14) 0%,rgba(251,243,230,0) 62%),
+    repeating-linear-gradient(45deg,rgba(251,243,230,.04) 0 1px,transparent 1px 12px),
+    repeating-linear-gradient(-45deg,rgba(251,243,230,.03) 0 1px,transparent 1px 12px);
+}
+html[data-theme="terra"] .card .thumb{background:var(--surface-2)}
+html[data-theme="terra"] .pay-card{background:var(--bg-deep)}
+html[data-theme="terra"] .btn--ghost{border-color:var(--line-strong)}
+html[data-theme="terra"] .offer{border-color:rgba(251,243,230,.45)}
+
+/* زرار الثيم في الهيدر */
+.theme-btn{width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;
+  border-radius:999px;border:1px solid var(--line-strong);background:transparent;color:var(--cream);cursor:pointer}
+.theme-btn:hover{background:var(--hover);border-color:var(--terra)}
+.theme-btn:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+.theme-btn svg{width:17px;height:17px;display:block}
+
+.field input::placeholder,.field textarea::placeholder{color:var(--muted-2);opacity:1}
+html[data-theme="terra"] .field input,html[data-theme="terra"] .field textarea,html[data-theme="terra"] .field select{background:var(--bg-deep);color:var(--cream)}
+html[data-theme="terra"] .btn--ghost{color:var(--cream)}
