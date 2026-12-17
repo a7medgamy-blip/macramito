@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إتمام الأوردر | مكرميتو</title>
+<meta name="theme-color" content="#2A201A">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <img src="favicon.svg" alt="" width="34" height="34" style="border-radius:8px">
+      <span><b>مكرميتو</b><small>MAKRAMITO</small></span>
+    </a>
+    <nav class="head-nav">
+      <a href="shop.html">المنتجات</a>
+      <a href="cart.html">السلة <span class="cart-count" data-cart-count hidden>0</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="section-head" style="margin-top:1.6rem">
+    <h1 style="font-size:1.6rem">إتمام الأوردر</h1>
+    <p>مفيش دفع أونلاين — بنكلمك نتفق على التوصيل والدفع</p>
+  </div>
+
+  <div class="two-col" id="checkout-body">
+    <form class="panel" id="order-form" novalidate>
+      <div class="field" id="f-name">
+        <label for="name">الاسم</label>
+        <input id="name" name="name" autocomplete="name" required placeholder="اسمك الكامل">
+      </div>
+      <div class="field" id="f-phone">
+        <label for="phone">رقم التليفون (واتساب لو متاح)</label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="01xxxxxxxxx">
+        <div class="hint">عليه بنكلمك نأكد الأوردر.</div>
+      </div>
+      <div class="field" id="f-gov">
+        <label for="gov">المحافظة</label>
+        <select id="gov" name="gov">
+          <option value="">اختار المحافظة</option>
+        </select>
+      </div>
+      <div class="field" id="f-address">
+        <label for="address">العنوان بالتفصيل</label>
+        <textarea id="address" name="address" required placeholder="المدينة أو القرية، الشارع، رقم العمارة، الدور، وأي علامة تسهّل الوصول"></textarea>
+      </div>
+      <div class="field">
+        <label for="note">ملاحظة (اختياري)</label>
+        <textarea id="note" name="note" placeholder="لون تاني، مقاس مخصوص، أو ميعاد يناسبك"></textarea>
+      </div>
+      <div style="position:absolute;left:-9999px" aria-hidden="true">
+        <label for="website">Website</label>
+        <input id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+      <p class="err" id="form-err" hidden></p>
+      <button class="btn btn--block" id="submit" type="submit">ابعت الأوردر</button>
+      <p class="note">بالضغط على «ابعت الأوردر» إنت بتطلب مننا القطع اللي في السلة، وبنتفق بعدها على التوصيل والدفع.</p>
+    </form>
+
+    <div>
+      <div class="panel">
+        <h3 style="font-size:1.05rem;margin-bottom:.5rem">ملخص الأوردر</h3>
+        <div id="summary" class="totals"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="done" hidden style="max-width:34rem;margin:1.6rem auto 0;text-align:center">
+    <h2 style="font-size:1.35rem;margin-bottom:.6rem">وصلنا أوردرك 🤍</h2>
+    <p style="color:var(--muted)">هنكلمك على <b id="done-phone"></b> نتفق على التوصيل والدفع. رقم الأوردر: <b id="done-id" style="color:var(--terra-light)"></b></p>
+    <p style="margin-top:1.2rem"><a class="btn btn--ghost" href="shop.html">كمّل تسوق</a></p>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>متاح تنفيذ بالطلب — ديكور • تعليقات • هدايا</p>
+    <p>صنع يدوياً بكل حب — مكرميتو</p>
+  </div>
+</footer>
+
+<script src="assets/store.js"></script>
+<script>
+  (function () {
+    var GOVS = ['القاهرة','الجيزة','الإسكندرية','الدقهلية','الشرقية','القليوبية','كفر الشيخ','الغربية','المنوفية','البحيرة','الإسماعيلية','بورسعيد','السويس','شمال سيناء','جنوب سيناء','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح','دمياط'];
+    var gov = document.getElementById('gov');
+    GOVS.forEach(function (g) {
+      var o = document.createElement('option'); o.value = g; o.textContent = g; gov.appendChild(o);
+    });
+
+    var form = document.getElementById('order-form');
+    var errBox = document.getElementById('form-err');
+    var submit = document.getElementById('submit');
+    var summary = document.getElementById('summary');
+
+    function summaryHtml(items) {
+      var sub = items.reduce(function (n, i) { return n + i.price * i.qty; }, 0);
+      var rate = (MK.offer && typeof MK.offer.discount === 'number') ? MK.offer.discount : 0;
+      var disc = Math.round(sub * rate);
+      var rows = items.map(function (i) {
+        var opt = [i.size, i.color].filter(Boolean).join(' • ');
+        return '<div class="row"><span>' + MK.esc(i.name) + (opt ? ' <small style="color:var(--muted)">(' + MK.esc(opt) + ')</small>' : '') + ' × ' + i.qty + '</span><span>' + MK.money(i.price * i.qty) + '</span></div>';
+      }).join('');
+      return rows +
+        '<div class="row" style="margin-top:.5rem;padding-top:.6rem;border-top:1px solid var(--line)"><span>المجموع</span><span>' + MK.money(sub) + '</span></div>' +
+        (disc > 0 ? '<div class="row disc"><span>خصم أول أوردر</span><span>− ' + MK.money(disc) + '</span></div>' : '') +
+        '<div class="row"><span>التوصيل</span><span>بيتفق عليه</span></div>' +
+        '<div class="row total"><span>الإجمالي</span><span>' + MK.money(sub - disc) + '</span></div>';
+    }
+
+    var items = MK.cart.read();
+    if (!items.length) {
+      document.getElementById('checkout-body').innerHTML = '<div class="empty"><p>السلة فاضية.</p><p style="margin-top:1rem"><a class="btn" href="shop.html">اتفرج على المنتجات</a></p></div>';
+      return;
+    }
+    summary.innerHTML = summaryHtml(items);
+    MK.getProducts().then(function () { summary.innerHTML = summaryHtml(MK.cart.read()); }).catch(function () {});
+
+    function bad(id, on) {
+      document.getElementById(id).classList.toggle('bad', !!on);
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      errBox.hidden = true;
+      var name = document.getElementById('name').value.trim();
+      var phone = document.getElementById('phone').value.replace(/[\s\-()]/g, '');
+      var address = document.getElementById('address').value.trim();
+      var note = document.getElementById('note').value.trim();
+      var honeypot = document.getElementById('website').value;
+
+      bad('f-name', !name);
+      var phoneOk = /^01[0125][0-9]{8}$/.test(phone) || /^\+?20?1[0125][0-9]{8}$/.test(phone);
+      bad('f-phone', !phoneOk);
+      bad('f-address', address.length < 8);
+
+      if (!name || !phoneOk || address.length < 8) {
+        errBox.textContent = 'راجع الاسم ورقم التليفون والعنوان، وبعدين ابعت تاني.';
+        errBox.hidden = false;
+        return;
+      }
+
+      submit.disabled = true;
+      submit.textContent = 'بنبعت…';
+      MK.api('/api/order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          items: MK.cart.read().map(function (i) { return { id: i.id, qty: i.qty, size: i.size, color: i.color }; }),
+          customer: { name: name, phone: phone, gov: gov.value, address: address, note: note },
+          website: honeypot
+        })
+      }).then(function (res) {
+        MK.cart.clear();
+        document.getElementById('checkout-body').hidden = true;
+        document.getElementById('done').hidden = false;
+        document.getElementById('done-id').textContent = res.orderId;
+        document.getElementById('done-phone').textContent = phone;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }).catch(function (err) {
+        submit.disabled = false;
+        submit.textContent = 'ابعت الأوردر';
+        errBox.textContent = err.message || 'حصلت مشكلة وإحنا بنبعت الأوردر، جرّب تاني.';
+        errBox.hidden = false;
+      });
+    });
+  })();
+</script>
+</body>
+</html>
