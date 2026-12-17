@@ -9,9 +9,19 @@
       "salePrice": 0,
       "category": "معلقات حائط",
       "desc": "معلقة مكرمية بالخط العربي، بتتعمل بالإيد على طلبك.\nالخامة: قطن طبيعي ١٠٠٪.\nالمدة: ٣–٥ أيام عمل.",
-      "sizes": ["صغير", "وسط", "كبير"],
-      "colors": ["كريمي", "بيج", "تراكوتا"],
-      "images": ["https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/wall-hanging.svg"],
+      "sizes": [
+        "صغير",
+        "وسط",
+        "كبير"
+      ],
+      "colors": [
+        "كريمي",
+        "بيج",
+        "تراكوتا"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/wall-hanging.svg?v=2"
+      ],
       "hidden": false
     },
     {
@@ -21,9 +31,17 @@
       "salePrice": 0,
       "category": "رمضان",
       "desc": "هلال مكرمية بإضاءة داخلية، ديكور رمضان بيتحط على الحيطة أو على الطاولة.\nبيتعمل على طلبك بالمقاس اللي يناسبك.",
-      "sizes": ["وسط", "كبير"],
-      "colors": ["كريمي", "بيج"],
-      "images": ["https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/crescent.svg"],
+      "sizes": [
+        "وسط",
+        "كبير"
+      ],
+      "colors": [
+        "كريمي",
+        "بيج"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/crescent.svg?v=2"
+      ],
       "hidden": false
     },
     {
@@ -33,9 +51,16 @@
       "salePrice": 0,
       "category": "حوامل نباتات",
       "desc": "حامل نباتات مكرمية للزرع الصغيرة، بيتعلق في النور جنب الشباك.\nقطن طبيعي، وبيتحمل أوزان الزرع العادية.",
-      "sizes": ["مقاس واحد"],
-      "colors": ["كريمي", "تراكوتا"],
-      "images": ["https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/plant-hanger.svg"],
+      "sizes": [
+        "مقاس واحد"
+      ],
+      "colors": [
+        "كريمي",
+        "تراكوتا"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/plant-hanger.svg?v=2"
+      ],
       "hidden": false
     },
     {
@@ -45,9 +70,14 @@
       "salePrice": 0,
       "category": "خشب",
       "desc": "صندوق خشب محفور بشكل الكعبة، هدية للمناسبات.\nالشغل كله بالإيد، وبيتعمل على طلبك.",
-      "sizes": ["صغير", "كبير"],
+      "sizes": [
+        "صغير",
+        "كبير"
+      ],
       "colors": [],
-      "images": ["https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/kaaba-box.svg"],
+      "images": [
+        "https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/kaaba-box.svg?v=2"
+      ],
       "hidden": false
     }
   ]
