@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المنتجات | مكرميتو</title>
+<meta name="description" content="كل قطع مكرميتو: معلقات حائط، حوامل نباتات، مرايات، وقطع رمضان — شغل إيد بيتعمل على طلبك.">
+<meta name="theme-color" content="#2A201A">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <img src="favicon.svg" alt="" width="34" height="34" style="border-radius:8px">
+      <span><b>مكرميتو</b><small>MAKRAMITO</small></span>
+    </a>
+    <nav class="head-nav">
+      <a href="shop.html">المنتجات</a>
+      <a href="cart.html">السلة <span class="cart-count" data-cart-count hidden>0</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="section-head" style="margin-top:1.6rem">
+    <h1 style="font-size:1.6rem">المنتجات</h1>
+    <p>اختار اللي يعجبك، وكل قطعة بتتعمل على طلبك</p>
+  </div>
+  <div class="chips" id="cats" style="margin-bottom:1.2rem"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note" id="offer-note">خصم ١٠٪ على أول أوردر بيتحسب لوحده في السلة.</p>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>متاح تنفيذ بالطلب — ديكور • تعليقات • هدايا</p>
+    <p>صنع يدوياً بكل حب — مكرميتو</p>
+  </div>
+</footer>
+
+<script src="assets/store.js"></script>
+<script>
+  (function () {
+    var grid = document.getElementById('grid');
+    var cats = document.getElementById('cats');
+    var all = [];
+    var active = 'all';
+
+    function paint() {
+      var list = active === 'all' ? all : all.filter(function (p) { return (p.category || '') === active; });
+      grid.innerHTML = list.length
+        ? list.map(MK.productCard).join('')
+        : '<p class="empty">مفيش منتجات في القسم ده دلوقتي.</p>';
+    }
+
+    MK.getProducts().then(function (products) {
+      all = products;
+      if (!all.length) {
+        grid.innerHTML = '<p class="empty">المنتجات بتتضاف حالاً، ارجع لنا بعد شوية.</p>';
+        return;
+      }
+      var names = [];
+      all.forEach(function (p) { if (p.category && names.indexOf(p.category) < 0) names.push(p.category); });
+      if (names.length > 1) {
+        var html = '<button class="chip" data-cat="all" aria-pressed="true">الكل</button>';
+        names.forEach(function (n) {
+          html += '<button class="chip" data-cat="' + MK.esc(n) + '" aria-pressed="false">' + MK.esc(n) + '</button>';
+        });
+        cats.innerHTML = html;
+        cats.addEventListener('click', function (e) {
+          var b = e.target.closest('button[data-cat]');
+          if (!b) return;
+          active = b.getAttribute('data-cat');
+          cats.querySelectorAll('button').forEach(function (x) {
+            x.setAttribute('aria-pressed', String(x === b));
+          });
+          paint();
+        });
+      }
+      paint();
+    }).catch(function () {
+      grid.innerHTML = '<p class="empty">مش قادرين نحمّل المنتجات دلوقتي، جرّب تحدّث الصفحة.</p>';
+    });
+  })();
+</script>
+</body>
+</html>
