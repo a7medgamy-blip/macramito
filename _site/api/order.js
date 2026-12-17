@@ -3,7 +3,7 @@
 const crypto = require('crypto');
 const cfg = require('../lib/config');
 const catalog = require('../lib/catalog');
-const gh = require('../lib/github');
+const supabase = require('../lib/supabase');
 
 const MAX_RECEIPT_B64 = 2.6 * 1024 * 1024; // ~1.9MB بعد التصغير في المتصفح
 
@@ -35,25 +35,26 @@ function orderText(order) {
   const lines = [];
   lines.push('🧶 أوردر جديد — مكرميتو');
   lines.push('رقم: ' + order.orderId);
-  lines.push('وقت: ' + cairoTime(new Date(order.createdAt)));
-  lines.push('');
-  order.items.forEach((it, i) => {
-    const opt = [it.size, it.color].filter(Boolean).join(' / ');
-    lines.push(i + 1 + ') ' + it.name + ' × ' + it.qty + (opt ? ' — ' + opt : '') + ' = ' + money(it.price * it.qty));
-  });
-  lines.push('');
-  lines.push('المجموع: ' + money(order.subtotal));
-  if (order.discount > 0) lines.push('خصم أول أوردر: − ' + money(order.discount));
+  lines.push('الوقت: ' + cairoTime(new Date(order.createdAt)));
+  lines.push('عدد القطع: ' + order.items.reduce((n, i) => n + i.qty, 0));
   lines.push('الإجمالي: ' + money(order.total) + ' (التوصيل بيتفق عليه)');
+  lines.push('الدفع: ' + paymentLabel(order.payment.method));
   lines.push('');
-  lines.push('طريقة الدفع: ' + paymentLabel(order.payment.method));
-  lines.push(order.payment.receiptPath ? 'صورة التحويل: مرفوعة (فوق)' : 'صورة التحويل: لسه — ابعت بيانات المحفظة للعميل على واتساب');
-  lines.push('');
-  lines.push('الاسم: ' + order.customer.name);
-  lines.push('التليفون: ' + order.customer.phone);
-  if (order.customer.gov) lines.push('المحافظة: ' + order.customer.gov);
-  lines.push('العنوان: ' + order.customer.address);
-  if (order.customer.note) lines.push('ملاحظة: ' + order.customer.note);
+  lines.push('بيانات العميل وصورة التحويل في لوحة التحكم:');
+  lines.push('https://macramito.vercel.app/admin.html');
+  if (cfg.NOTIFY.fullDetails) {
+    lines.push('');
+    order.items.forEach((it, i) => {
+      const opt = [it.size, it.color].filter(Boolean).join(' / ');
+      lines.push(i + 1 + ') ' + it.name + ' × ' + it.qty + (opt ? ' — ' + opt : '') + ' = ' + money(it.price * it.qty));
+    });
+    lines.push('');
+    lines.push('الاسم: ' + order.customer.name);
+    lines.push('التليفون: ' + order.customer.phone);
+    if (order.customer.gov) lines.push('المحافظة: ' + order.customer.gov);
+    lines.push('العنوان: ' + order.customer.address);
+    if (order.customer.note) lines.push('ملاحظة: ' + order.customer.note);
+  }
   return lines.join('\n');
 }
 
@@ -91,7 +92,7 @@ async function notifyOrder(order, receiptB64) {
   if (cfg.CHANNEL !== 'telegram') return { sent: false, reason: 'channel-not-wired', photo: false };
   const text = await tg('sendMessage', { text: orderText(order), disable_web_page_preview: true }, false);
   let photo = false;
-  if (text.sent && receiptB64) {
+  if (text.sent && receiptB64 && cfg.NOTIFY.sendReceipt) {
     try {
       const fd = new FormData();
       fd.append('caption', 'صورة تحويل ' + order.orderId + ' — ' + paymentLabel(order.payment.method));
@@ -168,7 +169,6 @@ module.exports = async function handler(req, res) {
     const discount = Math.round(subtotal * cfg.FIRST_ORDER_DISCOUNT);
     const id = orderId();
     const token = crypto.randomBytes(9).toString('hex');
-    const receiptPath = receipt ? 'receipts/' + id + '.jpg' : '';
 
     const order = {
       orderId: id,
@@ -178,7 +178,7 @@ module.exports = async function handler(req, res) {
       discount,
       total: subtotal - discount,
       customer: { name, phone, gov, address, note },
-      payment: { method, label: paymentLabel(method), receiptPath },
+      payment: { method, label: paymentLabel(method) },
       status: receipt ? 'pending' : 'awaiting_receipt',
       uploadToken: token,
       channel: cfg.CHANNEL
@@ -186,8 +186,10 @@ module.exports = async function handler(req, res) {
 
     let stored = true;
     try {
-      if (receipt) await gh.putFile(cfg.ORDERS_REPO, receiptPath, receipt, 'صورة تحويل ' + id, 'base64');
-      await gh.appendLine(cfg.ORDERS_REPO, cfg.ORDERS_PATH, JSON.stringify(order), 'أوردر جديد ' + id);
+      await supabase.createOrder(order, token);
+      if (receipt) {
+        await supabase.attachReceipt(id, token, 'image/jpeg', receipt, Math.floor((receipt.length * 3) / 4));
+      }
     } catch (e) {
       stored = false;
       console.error('orders-store', e);
