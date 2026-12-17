@@ -1,49 +1,8 @@
 'use strict';
 
 const cfg = require('../lib/config');
-const gh = require('../lib/github');
-const { isAdmin } = require('../lib/auth');
-
-function parseLog(text) {
-  return (text || '')
-    .split('\n')
-    .map((l) => l.trim())
-    .filter(Boolean)
-    .map((l) => {
-      try {
-        return JSON.parse(l);
-      } catch (e) {
-        return null;
-      }
-    })
-    .filter(Boolean);
-}
-
-function buildOrders(lines) {
-  const orders = new Map();
-  const decisions = new Map();
-  const receipts = new Map();
-  for (const row of lines) {
-    if (!row || !row.orderId) continue;
-    if (row.type === 'decision') decisions.set(row.orderId, row);
-    else if (row.type === 'receipt') receipts.set(row.orderId, row);
-    else if (!row.type) orders.set(row.orderId, row);
-  }
-  return Array.from(orders.values())
-    .map((o) => {
-      const d = decisions.get(o.orderId);
-      const r = receipts.get(o.orderId);
-      const payment = { ...(o.payment || {}) };
-      if (r && r.receiptPath) payment.receiptPath = r.receiptPath;
-      let status = o.status || 'pending';
-      if (r) status = 'pending';
-      if (d) status = d.status;
-      const copy = { ...o, payment, status, decidedAt: d ? d.at : null };
-      delete copy.uploadToken;
-      return copy;
-    })
-    .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
-}
+const supabase = require('../lib/supabase');
+const { adminToken, isAdmin } = require('../lib/auth');
 
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -51,8 +10,24 @@ module.exports = async function handler(req, res) {
 
   try {
     if (req.method === 'GET') {
-      const file = await gh.getFile(cfg.ORDERS_REPO, cfg.ORDERS_PATH);
-      const orders = buildOrders(parseLog(file.text)).slice(0, 200);
+      // تنظيف فرصة-فرصة (لو مفيش cron شغال) — مش بيوقف الطلب لو فشل
+      const rows = await supabase.adminOrders(adminToken());
+      const orders = (rows || []).map((r) => {
+        const p = r.payload || {};
+        return {
+          orderId: r.orderId,
+          createdAt: r.createdAt,
+          status: r.status,
+          total: r.total,
+          subtotal: p.subtotal,
+          discount: p.discount,
+          items: p.items || [],
+          customer: p.customer || {},
+          payment: Object.assign({}, p.payment || {}, { receiptPath: r.hasReceipt ? 'receipt' : '' }),
+          hasReceipt: !!r.hasReceipt,
+          receiptAt: r.receiptAt || null
+        };
+      });
       return res.status(200).json({ orders });
     }
 
@@ -63,23 +38,8 @@ module.exports = async function handler(req, res) {
       if (!orderId || !['confirmed', 'rejected'].includes(decision)) {
         return res.status(400).json({ error: 'قرار مش مفهوم.' });
       }
-      const file = await gh.getFile(cfg.ORDERS_REPO, cfg.ORDERS_PATH);
-      const lines = parseLog(file.text);
-      const exists = lines.some((r) => r.orderId === orderId && r.type !== 'decision');
-      if (!exists) return res.status(404).json({ error: 'الأوردر مش موجود.' });
-
-      await gh.appendLine(
-        cfg.ORDERS_REPO,
-        cfg.ORDERS_PATH,
-        JSON.stringify({
-          type: 'decision',
-          orderId,
-          status: decision,
-          at: new Date().toISOString(),
-          by: 'owner'
-        }),
-        (decision === 'confirmed' ? 'تأكيد دفع ' : 'رفض دفع ') + orderId
-      );
+      const ok = await supabase.adminDecision(adminToken(), orderId, decision);
+      if (!ok) return res.status(404).json({ error: 'الأوردر مش موجود.' });
       return res.status(200).json({ ok: true, orderId, status: decision });
     }
 
