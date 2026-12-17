@@ -1,0 +1,54 @@
+{
+  "updatedAt": "2026-12-17T08:00:00.000Z",
+  "note": "أسعار مؤقتة للمعاينة — تتغير من لوحة التحكم",
+  "products": [
+    {
+      "id": "wall-hanging",
+      "name": "معلقة حائط بالخط العربي",
+      "price": 850,
+      "salePrice": 0,
+      "category": "معلقات حائط",
+      "desc": "معلقة مكرمية بالخط العربي، بتتعمل بالإيد على طلبك.\nالخامة: قطن طبيعي ١٠٠٪.\nالمدة: ٣–٥ أيام عمل.",
+      "sizes": ["صغير", "وسط", "كبير"],
+      "colors": ["كريمي", "بيج", "تراكوتا"],
+      "images": ["https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/wall-hanging.svg"],
+      "hidden": false
+    },
+    {
+      "id": "crescent",
+      "name": "هلال مكرمية بنور",
+      "price": 650,
+      "salePrice": 0,
+      "category": "رمضان",
+      "desc": "هلال مكرمية بإضاءة داخلية، ديكور رمضان بيتحط على الحيطة أو على الطاولة.\nبيتعمل على طلبك بالمقاس اللي يناسبك.",
+      "sizes": ["وسط", "كبير"],
+      "colors": ["كريمي", "بيج"],
+      "images": ["https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/crescent.svg"],
+      "hidden": false
+    },
+    {
+      "id": "plant-hanger",
+      "name": "حامل نباتات مكرمية",
+      "price": 350,
+      "salePrice": 0,
+      "category": "حوامل نباتات",
+      "desc": "حامل نباتات مكرمية للزرع الصغيرة، بيتعلق في النور جنب الشباك.\nقطن طبيعي، وبيتحمل أوزان الزرع العادية.",
+      "sizes": ["مقاس واحد"],
+      "colors": ["كريمي", "تراكوتا"],
+      "images": ["https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/plant-hanger.svg"],
+      "hidden": false
+    },
+    {
+      "id": "kaaba-box",
+      "name": "صندوق الكعبة الخشبي",
+      "price": 1200,
+      "salePrice": 0,
+      "category": "خشب",
+      "desc": "صندوق خشب محفور بشكل الكعبة، هدية للمناسبات.\nالشغل كله بالإيد، وبيتعمل على طلبك.",
+      "sizes": ["صغير", "كبير"],
+      "colors": [],
+      "images": ["https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/kaaba-box.svg"],
+      "hidden": false
+    }
+  ]
+}
