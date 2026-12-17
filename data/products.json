@@ -1,29 +1,6 @@
 {
-  "updatedAt": "2026-12-17T08:33:49.482Z",
+  "updatedAt": "2026-12-17T08:33:56.693Z",
   "products": [
-    {
-      "id": "pmxrawxww",
-      "name": "لوحة تجربة — مكرمية بالخط العربي",
-      "price": 1111,
-      "salePrice": 850,
-      "category": "بالطلب",
-      "desc": "قطعة تجربة للتأكد إن الإضافة من الموبايل شغالة.\nسطر تاني بالعربي عشان نتأكد إن النص الطويل بيتحفظ.",
-      "sizes": [
-        "صغير",
-        "وسط",
-        "كبير"
-      ],
-      "colors": [
-        "كريمي",
-        "بيج",
-        "تراكوتا"
-      ],
-      "images": [
-        "https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/mxrawumd-br5mv.jpg",
-        "https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/mxrawvve-olpiz.jpg"
-      ],
-      "hidden": false
-    },
     {
       "id": "crescent",
       "name": "هلال مكرمية بنور",
