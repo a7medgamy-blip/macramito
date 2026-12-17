@@ -25,6 +25,10 @@
   .shot-preview button{position:absolute;top:3px;inset-inline-end:3px;width:22px;height:22px;border-radius:999px;border:0;background:rgba(34,26,21,.85);color:var(--cream);cursor:pointer;font-size:.8rem;line-height:1}
   .steps{display:flex;flex-direction:column;gap:.15rem;font-size:.85rem;color:var(--muted);margin-bottom:.7rem}
 </style>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مكرميتو">
 </head>
 <body>
 
@@ -36,7 +40,7 @@
     </a>
     <nav class="head-nav">
       <a href="shop.html">المنتجات</a>
-      <a href="cart.html">السلة <span class="cart-count" data-cart-count hidden>0</span></a>
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="غيّر الثيم" title="غيّر الثيم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4Z" fill="currentColor" stroke="none"/></svg></button><a href="cart.html">السلة <span class="cart-count" data-cart-count hidden>0</span></a>
     </nav>
   </div>
 </header>
@@ -189,7 +193,7 @@
     function paintMethods() {
       methods = window.MK.payment || [];
       if (!methods.length) {
-        methodsBox.innerHTML = '<span class="hint">طرق الدفع بتتظبط حالاً، كلّمنا على فيسبوك لو مستعجل.</span>';
+        methodsBox.innerHTML = '<span class="hint">طرق الدفع بتتظبط حالاً، وهنكلمك قبل ما تبعت الأوردر.</span>';
         return;
       }
       chosen = methods[0].method;
