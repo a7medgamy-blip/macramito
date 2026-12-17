@@ -12,6 +12,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مكرميتو">
 </head>
 <body>
 
@@ -22,7 +26,7 @@
       <span><b>مكرميتو</b><small>لوحة التحكم</small></span>
     </a>
     <nav class="head-nav">
-      <a href="index.html">الموقع</a>
+      <a href="index.html">الموقع</a><button class="theme-btn" type="button" data-theme-toggle aria-label="غيّر الثيم" title="غيّر الثيم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4Z" fill="currentColor" stroke="none"/></svg></button>
       <a href="#" id="logout" hidden>خروج</a>
     </nav>
   </div>
@@ -57,7 +61,7 @@
     <div id="tab-products">
       <div style="display:flex;gap:.6rem;margin-bottom:.9rem;flex-wrap:wrap">
         <button class="btn btn--sm" id="new-product">+ منتج جديد</button>
-        <a class="btn btn--ghost btn--sm" href="shop.html" target="_blank" rel="noopener">شوف المعرض</a>
+        <a class="btn btn--ghost btn--sm" href="shop.html?fresh=1" target="_blank" rel="noopener">شوف المعرض</a>
       </div>
       <div class="panel" id="product-list"><p class="empty">بنجهّز…</p></div>
 
@@ -344,6 +348,7 @@
       var btn = document.getElementById('save-product');
       btn.disabled = true; btn.textContent = 'بنحفظ…';
       saveAll().then(function () {
+        try { sessionStorage.removeItem('mk_products_v1'); } catch (e) {}
         document.getElementById('editor').hidden = true;
         paintList();
         MK.toast('اتحفظ');
