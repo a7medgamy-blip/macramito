@@ -1,0 +1,33 @@
+{
+  "name": "مكرميتو — ديكور بيت بيتعمل بالإيد",
+  "short_name": "مكرميتو",
+  "description": "ديكور بيت مصنوع بالإيد من مصر — مكرمية وخشب محفور بخط عربي.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2E8D4",
+  "theme_color": "#F2E8D4",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
