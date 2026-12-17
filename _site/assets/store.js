@@ -5,9 +5,14 @@
   var CART_KEY = 'mk_cart_v1';
   var CACHE_KEY = 'mk_products_v1';
 
+  function num(n) {
+    return (Math.round(Number(n) || 0)).toLocaleString('ar-EG');
+  }
+
+  // ملاحظة مهمة: في صفحة RTL، كتابة «ج.م ٨٥٠» بتظهر «٨٥٠ ج.م» — الرقم على اليمين ووراه العملة.
+  // فالسطر ده مقصود بالشكل دا.
   function money(n) {
-    var v = Math.round(Number(n) || 0);
-    return v.toLocaleString('en-US') + ' ج.م';
+    return 'ج.م\u00A0' + num(n);
   }
 
   function esc(s) {
@@ -42,6 +47,8 @@
           var cached = JSON.parse(raw);
           if (cached && cached.at && Date.now() - cached.at < 60000) {
             window.MK.offer = cached.offer || window.MK.offer;
+            window.MK.payment = cached.payment || window.MK.payment || [];
+            window.MK.paymentNote = cached.paymentNote || window.MK.paymentNote || '';
             return Promise.resolve(cached.products);
           }
         }
@@ -51,7 +58,9 @@
       var products = (body.products || []).filter(function (p) { return !p.hidden; });
       var offer = body.offer || { discount: 0.1 };
       window.MK.offer = offer;
-      try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), products: products, offer: offer })); } catch (e) {}
+      window.MK.payment = body.payment || [];
+      window.MK.paymentNote = body.note || '';
+      try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), products: products, offer: offer, payment: window.MK.payment || [], paymentNote: window.MK.paymentNote || '' })); } catch (e) {}
       return products;
     });
   }
@@ -151,7 +160,7 @@
   }
 
   window.MK = {
-    money: money, esc: esc, qs: qs, api: api,
+    money: money, num: num, esc: esc, qs: qs, api: api,
     getProducts: getProducts,
     cart: {
       read: readCart, add: addToCart, setQty: setQty, remove: removeItem,
