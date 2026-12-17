@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-17T08:33:28.146Z",
+  "updatedAt": "2026-12-17T08:33:49.482Z",
   "products": [
     {
-      "id": "pmxray8xf",
+      "id": "pmxrawxww",
       "name": "لوحة تجربة — مكرمية بالخط العربي",
-      "price": 990,
+      "price": 1111,
       "salePrice": 850,
       "category": "بالطلب",
-      "desc": "قطعة تجربة للتأكد إن الإضافة من الموبايل شغالة.\nسطر تاني بالعربي.",
+      "desc": "قطعة تجربة للتأكد إن الإضافة من الموبايل شغالة.\nسطر تاني بالعربي عشان نتأكد إن النص الطويل بيتحفظ.",
       "sizes": [
         "صغير",
         "وسط",
@@ -19,8 +19,8 @@
         "تراكوتا"
       ],
       "images": [
-        "https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/mxray463-0mo05.jpg",
-        "https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/mxray5ap-mr8s8.jpg"
+        "https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/mxrawumd-br5mv.jpg",
+        "https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/mxrawvve-olpiz.jpg"
       ],
       "hidden": false
     },
