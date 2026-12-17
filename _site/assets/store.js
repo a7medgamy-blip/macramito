@@ -40,6 +40,7 @@
   }
 
   function getProducts(force) {
+    if (!force && /[?&]fresh=1/.test(location.search)) force = true;
     if (!force) {
       try {
         var raw = sessionStorage.getItem(CACHE_KEY);
@@ -56,7 +57,7 @@
     }
     return api('/api/products').then(function (body) {
       var products = (body.products || []).filter(function (p) { return !p.hidden; });
-      var offer = body.offer || { discount: 0.1 };
+      var offer = body.offer || { discount: 0 };
       window.MK.offer = offer;
       window.MK.payment = body.payment || [];
       window.MK.paymentNote = body.note || '';
