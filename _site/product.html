@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منتج | مكرميتو</title>
+<meta name="description" content="قطعة من مكرميتو — ديكور بيت بيتعمل بالإيد على طلبك.">
+<meta name="theme-color" content="#2A201A">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <img src="favicon.svg" alt="" width="34" height="34" style="border-radius:8px">
+      <span><b>مكرميتو</b><small>MAKRAMITO</small></span>
+    </a>
+    <nav class="head-nav">
+      <a href="shop.html">المنتجات</a>
+      <a href="cart.html">السلة <span class="cart-count" data-cart-count hidden>0</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="product" class="product">
+    <p class="empty">بنجهّز الصفحة…</p>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>متاح تنفيذ بالطلب — ديكور • تعليقات • هدايا</p>
+    <p>صنع يدوياً بكل حب — مكرميتو</p>
+  </div>
+</footer>
+
+<script src="assets/store.js"></script>
+<script>
+  (function () {
+    var root = document.getElementById('product');
+    var id = MK.qs('id');
+
+    function fail(msg) {
+      root.innerHTML = '<div class="empty"><p>' + msg + '</p><p style="margin-top:1rem"><a class="btn btn--ghost" href="shop.html">رجوع للمنتجات</a></p></div>';
+    }
+
+    MK.getProducts().then(function (products) {
+      var p = products.filter(function (x) { return String(x.id) === String(id); })[0];
+      if (!p) return fail('المنتج ده مش موجود أو اتشال.');
+      document.title = p.name + ' | مكرميتو';
+      render(p);
+    }).catch(function () { fail('مش قادرين نحمّل المنتج دلوقتي.'); });
+
+    function render(p) {
+      var images = (p.images && p.images.length) ? p.images : [];
+      var price = (p.salePrice && p.salePrice < p.price)
+        ? MK.money(p.salePrice) + '<s>' + MK.money(p.price) + '</s>'
+        : MK.money(p.price);
+
+      var gallery = '<div class="gallery">' +
+        '<div class="main" id="main-img">' + (images[0]
+          ? '<img src="' + MK.esc(images[0]) + '" alt="' + MK.esc(p.name) + '">'
+          : '<div class="ph" style="height:100%;display:grid;place-items:center;color:var(--muted-2)">صورة قريب</div>') + '</div>' +
+        (images.length > 1 ? '<div class="thumbs" id="thumbs">' + images.map(function (src, i) {
+          return '<button type="button" data-src="' + MK.esc(src) + '" aria-current="' + (i === 0) + '"><img src="' + MK.esc(src) + '" alt=""></button>';
+        }).join('') + '</div>' : '') +
+        '</div>';
+
+      var sizes = (p.sizes || []).filter(Boolean);
+      var colors = (p.colors || []).filter(Boolean);
+      var opts = '';
+      if (sizes.length) {
+        opts += '<div class="opt"><span class="opt-label">المقاس</span><div class="chips" data-opt="size">' +
+          sizes.map(function (s, i) { return '<button type="button" class="chip" data-val="' + MK.esc(s) + '" aria-pressed="' + (i === 0) + '">' + MK.esc(s) + '</button>'; }).join('') +
+          '</div></div>';
+      }
+      if (colors.length) {
+        opts += '<div class="opt"><span class="opt-label">اللون</span><div class="chips" data-opt="color">' +
+          colors.map(function (s, i) { return '<button type="button" class="chip" data-val="' + MK.esc(s) + '" aria-pressed="' + (i === 0) + '">' + MK.esc(s) + '</button>'; }).join('') +
+          '</div></div>';
+      }
+
+      root.innerHTML = gallery +
+        '<div class="p-info">' +
+          '<h1>' + MK.esc(p.name) + '</h1>' +
+          '<p class="p-price">' + price + '</p>' +
+          '<p class="p-desc">' + MK.esc(p.desc || '') + '</p>' +
+          opts +
+          '<div class="opt"><span class="opt-label">الكمية</span>' +
+            '<div class="qty"><button type="button" id="minus" aria-label="أقل">−</button><span id="qty">1</span><button type="button" id="plus" aria-label="أكتر">+</button></div>' +
+          '</div>' +
+          '<div class="buy">' +
+            '<button class="btn btn--block" id="add">ضيف للسلة</button>' +
+            '<a class="btn btn--ghost btn--block" href="cart.html">روح للسلة</a>' +
+          '</div>' +
+          '<div class="meta">' +
+            '<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 6 9 17l-5-5"/></svg><span>شغل إيد بالكامل — كل قطعة بتتعمل على طلبك.</span></div>' +
+            '<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="1.6"/><circle cx="17.5" cy="19" r="1.6"/></svg><span>التوصيل والدفع بنتفق عليهم معاك بعد الأوردر.</span></div>' +
+            '<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M5 8h9a4 4 0 0 1 0 8H5"/></svg><span>خصم ١٠٪ على أول أوردر بيتحسب في السلة.</span></div>' +
+          '</div>' +
+        '</div>';
+
+      var qty = 1;
+      var size = sizes[0] || '';
+      var color = colors[0] || '';
+
+      root.querySelectorAll('[data-opt]').forEach(function (group) {
+        group.addEventListener('click', function (e) {
+          var b = e.target.closest('button[data-val]');
+          if (!b) return;
+          group.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+          if (group.getAttribute('data-opt') === 'size') size = b.getAttribute('data-val');
+          else color = b.getAttribute('data-val');
+        });
+      });
+
+      var thumbs = document.getElementById('thumbs');
+      if (thumbs) {
+        thumbs.addEventListener('click', function (e) {
+          var b = e.target.closest('button[data-src]');
+          if (!b) return;
+          document.getElementById('main-img').innerHTML = '<img src="' + b.getAttribute('data-src') + '" alt="' + MK.esc(p.name) + '">';
+          thumbs.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-current', String(x === b)); });
+        });
+      }
+
+      document.getElementById('minus').addEventListener('click', function () {
+        qty = Math.max(1, qty - 1); document.getElementById('qty').textContent = qty;
+      });
+      document.getElementById('plus').addEventListener('click', function () {
+        qty = Math.min(99, qty + 1); document.getElementById('qty').textContent = qty;
+      });
+      document.getElementById('add').addEventListener('click', function () {
+        MK.cart.add({
+          id: p.id, name: p.name,
+          price: (p.salePrice && p.salePrice < p.price) ? p.salePrice : p.price,
+          image: images[0] || '', size: size, color: color, qty: qty
+        });
+        MK.toast('اتضافت للسلة');
+      });
+    }
+  })();
+</script>
+</body>
+</html>
