@@ -20,6 +20,27 @@ module.exports = {
 
   FIRST_ORDER_DISCOUNT: 0.1,
 
+  /**
+   * الدفع: أرقام المحافظ مش بتظهر على الموقع خالص.
+   * العميل بيختار الطريقة، وإحنا بنبعتله البيانات على واتساب بعد الأوردر.
+   * ↓↓ المكان الوحيد اللي تتحط فيه الأرقام: متغيرات البيئة على Vercel ↓↓
+   *    VODAFONE_NUMBER  = رقم فودافون كاش
+   *    INSTAPAY_ADDRESS = عنوان إنستاباي (IPN/رقم محفظة حسب اللي هيبعته)
+   * لو الاتنين فاضيين، الموقع بيشتغل عادي وبيقول للعميل إن البيانات هتوصله على واتساب.
+   */
+  PAYMENT: {
+    vodafone: {
+      label: 'فودافون كاش',
+      number: process.env.VODAFONE_NUMBER || ''
+    },
+    instapay: {
+      label: 'إنستاباي',
+      address: process.env.INSTAPAY_ADDRESS || ''
+    }
+  },
+
+  PAYMENT_NOTE: 'بيانات المحفظة بنبعتها لك على واتساب أول ما الأوردر يتسجل.',
+
   DATA_REPO: process.env.DATA_REPO || 'a7medgamy-blip/macramito',
   ORDERS_REPO: process.env.ORDERS_REPO || 'a7medgamy-blip/macramito-orders',
   BRANCH: process.env.DATA_BRANCH || 'main',
