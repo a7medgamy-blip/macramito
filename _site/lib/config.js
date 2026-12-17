@@ -18,7 +18,17 @@ module.exports = {
     number: process.env.WHATSAPP_NUMBER || '' // مثال: 201011749057
   },
 
-  FIRST_ORDER_DISCOUNT: 0.1,
+  FIRST_ORDER_DISCOUNT: 0,
+
+  /**
+   * اللي بيتبعت لتليجرام. الافتراضي: رقم الأوردر والإجمالي بس —
+   * مفيش اسم ولا تليفون ولا عنوان ولا صورة تحويل (بيانات العملاء مكانها اللوحة).
+   * لو حب يرجع التفاصيل: NOTIFY_FULL_DETAILS=true على السيرفر.
+   */
+  NOTIFY: {
+    fullDetails: process.env.NOTIFY_FULL_DETAILS === 'true',
+    sendReceipt: process.env.NOTIFY_SEND_RECEIPT === 'true'
+  },
 
   /**
    * الدفع: أرقام المحافظ مش بتظهر على الموقع خالص.
