@@ -353,6 +353,13 @@
     });
 
     /* orders */
+    var STATUS = {
+      awaiting_receipt: { label: 'بانتظار التحويل', color: '#C9B79C' },
+      pending: { label: 'التحويل مرفوع — بانتظار تأكيدك', color: '#D69572' },
+      confirmed: { label: 'التحويل اتأكد', color: '#8FBF7F' },
+      rejected: { label: 'التحويل مرفوض', color: '#E08D7C' }
+    };
+
     function loadOrders() {
       var box = document.getElementById('orders-list');
       box.innerHTML = '<p class="empty">بنحمّل…</p>';
@@ -361,22 +368,57 @@
         document.getElementById('orders-note').textContent = orders.length ? orders.length + ' أوردر' : '';
         if (!orders.length) { box.innerHTML = '<p class="empty">مفيش أوردرات لسه.</p>'; return; }
         box.innerHTML = orders.map(function (o) {
+          var st = STATUS[o.status] || STATUS.pending;
           var items = (o.items || []).map(function (i) {
             return '• ' + i.name + ' × ' + i.qty + (i.size ? ' — ' + i.size : '') + (i.color ? ' / ' + i.color : '') + ' = ' + MK.money(i.price * i.qty);
           }).join('\n');
+          var pay = o.payment ? (o.payment.label + ' — ' + (o.payment.target || '')) : '—';
+          var actions = o.status === 'pending'
+            ? '<div style="display:flex;gap:.4rem;margin-top:.6rem"><button class="btn btn--sm" data-confirm="' + MK.esc(o.orderId) + '">أكّد التحويل</button>' +
+              '<button class="btn btn--ghost btn--sm" data-reject="' + MK.esc(o.orderId) + '">ارفض</button></div>'
+            : '<div style="margin-top:.5rem;font-size:.8rem;color:var(--muted)">اتقرر: ' + MK.esc(new Date(o.decidedAt).toLocaleString('ar-EG')) + '</div>';
           return '<div class="orders-item">' +
-            '<div class="o-head"><span class="o-id">' + MK.esc(o.orderId) + '</span><span style="color:var(--muted);font-size:.8rem">' + MK.esc(new Date(o.createdAt).toLocaleString('ar-EG')) + '</span></div>' +
-            '<div><b>' + MK.esc(o.customer.name) + '</b> — <a href="tel:' + MK.esc(o.customer.phone) + '">' + MK.esc(o.customer.phone) + '</a></div>' +
+            '<div class="o-head"><span class="o-id">' + MK.esc(o.orderId) + '</span>' +
+            '<span style="font-size:.78rem;font-weight:600;color:' + st.color + '">' + st.label + '</span></div>' +
+            '<div style="font-size:.8rem;color:var(--muted)">' + MK.esc(new Date(o.createdAt).toLocaleString('ar-EG')) + '</div>' +
+            '<div style="margin-top:.35rem"><b>' + MK.esc(o.customer.name) + '</b> — <a href="tel:' + MK.esc(o.customer.phone) + '">' + MK.esc(o.customer.phone) + '</a></div>' +
             '<div style="color:var(--muted);font-size:.85rem">' + MK.esc(o.customer.gov || '') + ' — ' + MK.esc(o.customer.address || '') + '</div>' +
             (o.customer.note ? '<div style="color:var(--muted);font-size:.85rem">ملاحظة: ' + MK.esc(o.customer.note) + '</div>' : '') +
             '<pre>' + MK.esc(items) + '</pre>' +
-            '<div style="margin-top:.4rem"><b>' + MK.money(o.total) + '</b>' + (o.discount ? ' <small style="color:var(--muted)">(بعد خصم ' + MK.money(o.discount) + ')</small>' : '') + '</div>' +
+            '<div style="margin-top:.35rem"><b>' + MK.money(o.total) + '</b>' + (o.discount ? ' <small style="color:var(--muted)">(بعد خصم ' + MK.money(o.discount) + ')</small>' : '') + '</div>' +
+            '<div style="font-size:.85rem;color:var(--muted)">الدفع: ' + MK.esc(pay) + '</div>' +
+            (o.payment && o.payment.receiptPath ? '<img class="receipt" data-id="' + MK.esc(o.orderId) + '" alt="صورة التحويل" style="width:132px;border-radius:6px;margin-top:.6rem;border:1px solid var(--line);cursor:zoom-in">' : '') +
+            actions +
             '</div>';
         }).join('');
+
+        box.querySelectorAll('img.receipt').forEach(function (img) {
+          fetch('/api/receipt?id=' + encodeURIComponent(img.getAttribute('data-id')), { headers: authHeaders() })
+            .then(function (r) { return r.ok ? r.blob() : null; })
+            .then(function (blob) { if (blob) img.src = URL.createObjectURL(blob); })
+            .catch(function () {});
+          img.addEventListener('click', function () { if (img.src) window.open(img.src, '_blank'); });
+        });
       }).catch(function () {
         box.innerHTML = '<p class="empty">مش قادرين نحمّل الطلبات.</p>';
       });
     }
+
+    document.getElementById('orders-list').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-confirm],button[data-reject]');
+      if (!b) return;
+      var decision = b.hasAttribute('data-confirm') ? 'confirmed' : 'rejected';
+      var id = b.getAttribute('data-confirm') || b.getAttribute('data-reject');
+      if (decision === 'rejected' && !confirm('ترفض تحويل ' + id + '؟')) return;
+      b.disabled = true;
+      MK.api('/api/orders', {
+        method: 'POST',
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ orderId: id, decision: decision })
+      }).then(function () { MK.toast(decision === 'confirmed' ? 'اتأكد' : 'اترفض'); loadOrders(); })
+        .catch(function (err) { b.disabled = false; alert(err.message || 'مش قادرين نسجّل القرار.'); });
+    });
+
     document.getElementById('refresh-orders').addEventListener('click', loadOrders);
   })();
 </script>
