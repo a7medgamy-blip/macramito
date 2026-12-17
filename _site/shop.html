@@ -12,6 +12,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مكرميتو">
 </head>
 <body>
 
@@ -23,7 +27,7 @@
     </a>
     <nav class="head-nav">
       <a href="shop.html">المنتجات</a>
-      <a href="cart.html">السلة <span class="cart-count" data-cart-count hidden>0</span></a>
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="غيّر الثيم" title="غيّر الثيم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4Z" fill="currentColor" stroke="none"/></svg></button><a href="cart.html">السلة <span class="cart-count" data-cart-count hidden>0</span></a>
     </nav>
   </div>
 </header>
@@ -35,7 +39,6 @@
   </div>
   <div class="chips" id="cats" style="margin-bottom:1.2rem"></div>
   <div class="grid" id="grid"></div>
-  <p class="note" id="offer-note">خصم ١٠٪ على أول أوردر بيتحسب لوحده في السلة.</p>
 </main>
 
 <footer class="site-foot">
