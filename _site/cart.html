@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>السلة | مكرميتو</title>
+<meta name="theme-color" content="#2A201A">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <img src="favicon.svg" alt="" width="34" height="34" style="border-radius:8px">
+      <span><b>مكرميتو</b><small>MAKRAMITO</small></span>
+    </a>
+    <nav class="head-nav">
+      <a href="shop.html">المنتجات</a>
+      <a href="cart.html">السلة <span class="cart-count" data-cart-count hidden>0</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="section-head" style="margin-top:1.6rem">
+    <h1 style="font-size:1.6rem">السلة</h1>
+  </div>
+
+  <div id="cart-empty" class="empty" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h2l2.4 11h10.2l2-7H6"/><circle cx="9" cy="19" r="1.6"/><circle cx="18" cy="19" r="1.6"/></svg>
+    <p>السلة فاضية لسه.</p>
+    <p style="margin-top:1rem"><a class="btn" href="shop.html">اتفرج على المنتجات</a></p>
+  </div>
+
+  <div class="two-col" id="cart-body" hidden>
+    <div>
+      <div class="panel" id="items"></div>
+      <p class="note">التوصيل والدفع بنتفق عليهم معاك بعد ما نبعت الأوردر.</p>
+    </div>
+    <div>
+      <div class="panel">
+        <div class="totals" id="totals"></div>
+        <a class="btn btn--block" id="to-checkout" href="checkout.html" style="margin-top:1rem">إتمام الأوردر</a>
+        <a class="btn btn--ghost btn--block" href="shop.html" style="margin-top:.55rem">كمّل تسوق</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>متاح تنفيذ بالطلب — ديكور • تعليقات • هدايا</p>
+    <p>صنع يدوياً بكل حب — مكرميتو</p>
+  </div>
+</footer>
+
+<script src="assets/store.js"></script>
+<script>
+  (function () {
+    var body = document.getElementById('cart-body');
+    var empty = document.getElementById('cart-empty');
+    var itemsBox = document.getElementById('items');
+    var totalsBox = document.getElementById('totals');
+
+    function paint() {
+      var items = MK.cart.read();
+      if (!items.length) {
+        body.hidden = true; empty.hidden = false;
+        return;
+      }
+      body.hidden = false; empty.hidden = true;
+
+      itemsBox.innerHTML = items.map(function (it, i) {
+        var opt = [it.size, it.color].filter(Boolean).join(' • ');
+        return '<div class="line-item">' +
+          '<div class="li-thumb">' + (it.image ? '<img src="' + MK.esc(it.image) + '" alt="">' : '') + '</div>' +
+          '<div><div class="li-name">' + MK.esc(it.name) + '</div>' +
+          (opt ? '<div class="li-opt">' + MK.esc(opt) + '</div>' : '') +
+          '<div class="li-price">' + MK.money(it.price) + '</div>' +
+          '<div class="qty" style="margin-top:.4rem"><button type="button" data-dec="' + i + '" aria-label="أقل">−</button><span>' + it.qty + '</span><button type="button" data-inc="' + i + '" aria-label="أكتر">+</button></div>' +
+          '</div>' +
+          '<div class="li-end"><button class="icon-btn" data-del="' + i + '" aria-label="شيل">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg></button>' +
+          '<b style="font-size:.92rem">' + MK.money(it.price * it.qty) + '</b></div>' +
+          '</div>';
+      }).join('');
+
+      var sub = MK.cart.subtotal();
+      var rate = (MK.offer && typeof MK.offer.discount === 'number') ? MK.offer.discount : 0;
+      var disc = Math.round(sub * rate);
+      var total = sub - disc;
+      totalsBox.innerHTML =
+        '<div class="row"><span>المجموع</span><span>' + MK.money(sub) + '</span></div>' +
+        (disc > 0 ? '<div class="row disc"><span>خصم أول أوردر (' + Math.round(rate * 100) + '٪)</span><span>− ' + MK.money(disc) + '</span></div>' : '') +
+        '<div class="row"><span>التوصيل</span><span>بيتفق عليه</span></div>' +
+        '<div class="row total"><span>الإجمالي</span><span>' + MK.money(total) + '</span></div>';
+    }
+
+    itemsBox.addEventListener('click', function (e) {
+      var t = e.target.closest('button');
+      if (!t) return;
+      if (t.hasAttribute('data-inc')) MK.cart.setQty(+t.getAttribute('data-inc'), MK.cart.read()[+t.getAttribute('data-inc')].qty + 1);
+      if (t.hasAttribute('data-dec')) MK.cart.setQty(+t.getAttribute('data-dec'), MK.cart.read()[+t.getAttribute('data-dec')].qty - 1);
+      if (t.hasAttribute('data-del')) MK.cart.remove(+t.getAttribute('data-del'));
+      paint();
+    });
+
+    MK.getProducts().then(function () { paint(); }).catch(paint);
+  })();
+</script>
+</body>
+</html>
