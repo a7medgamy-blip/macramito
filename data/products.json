@@ -1,7 +1,29 @@
 {
-  "updatedAt": "2026-12-17T08:30:00.000Z",
-  "note": "أسعار مؤقتة للمعاينة — تتغير من لوحة التحكم",
+  "updatedAt": "2026-12-17T08:32:27.205Z",
   "products": [
+    {
+      "id": "pmxrawxww",
+      "name": "لوحة تجربة — مكرمية بالخط العربي",
+      "price": 990,
+      "salePrice": 850,
+      "category": "بالطلب",
+      "desc": "قطعة تجربة للتأكد إن الإضافة من الموبايل شغالة.\nسطر تاني بالعربي عشان نتأكد إن النص الطويل بيتحفظ.",
+      "sizes": [
+        "صغير",
+        "وسط",
+        "كبير"
+      ],
+      "colors": [
+        "كريمي",
+        "بيج",
+        "تراكوتا"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/mxrawumd-br5mv.jpg",
+        "https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/mxrawvve-olpiz.jpg"
+      ],
+      "hidden": false
+    },
     {
       "id": "crescent",
       "name": "هلال مكرمية بنور",
@@ -9,9 +31,17 @@
       "salePrice": 0,
       "category": "رمضان",
       "desc": "هلال مكرمية بإضاءة داخلية، بيتعلق على الحيطة وبيدي نور دافي.\nقطن طبيعي وشغل إيد بالكامل.\nبيتعمل على طلبك بالمقاس اللي يناسبك.",
-      "sizes": ["وسط", "كبير"],
-      "colors": ["كريمي", "بيج"],
-      "images": ["https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/crescent.jpg"],
+      "sizes": [
+        "وسط",
+        "كبير"
+      ],
+      "colors": [
+        "كريمي",
+        "بيج"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/crescent.jpg"
+      ],
       "hidden": false
     },
     {
@@ -21,9 +51,18 @@
       "salePrice": 0,
       "category": "معلقات حائط",
       "desc": "ساعة حائط مكرمية بشراشيب، ماكينة ساعة عملية والشكل كله شغل إيد.\nقطر الساعة تقريبًا ٤٥ سم.\nالمدة: ٥–٧ أيام عمل.",
-      "sizes": ["٤٥ سم", "٦٠ سم"],
-      "colors": ["كريمي", "بيج", "أسود"],
-      "images": ["https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/clock.jpg"],
+      "sizes": [
+        "٤٥ سم",
+        "٦٠ سم"
+      ],
+      "colors": [
+        "كريمي",
+        "بيج",
+        "أسود"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/clock.jpg"
+      ],
       "hidden": false
     },
     {
@@ -33,9 +72,17 @@
       "salePrice": 0,
       "category": "معلقات حائط",
       "desc": "لوحة مكرمية بخط «تبارك الله أحسن الخالقين» في دايرة خشب.\nبتدي شكل دافي لأي ركن في البيت.\nالقطر تقريبًا ٤٠ سم.",
-      "sizes": ["وسط", "كبير"],
-      "colors": ["كريمي", "بيج"],
-      "images": ["https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/tabarak.jpg"],
+      "sizes": [
+        "وسط",
+        "كبير"
+      ],
+      "colors": [
+        "كريمي",
+        "بيج"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/tabarak.jpg"
+      ],
       "hidden": false
     },
     {
@@ -45,9 +92,17 @@
       "salePrice": 0,
       "category": "معلقات حائط",
       "desc": "رف حائط معلّق على عصاية خشب، فيه ساعة مكرمية ورف صغير للديكور.\nبيتحمل أوزان خفيفة ومتوسطة.\nالعرض تقريبًا ٧٠ سم.",
-      "sizes": ["٧٠ سم", "٩٠ سم"],
-      "colors": ["كريمي", "بيج"],
-      "images": ["https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/shelf-clock.jpg"],
+      "sizes": [
+        "٧٠ سم",
+        "٩٠ سم"
+      ],
+      "colors": [
+        "كريمي",
+        "بيج"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/shelf-clock.jpg"
+      ],
       "hidden": false
     },
     {
@@ -57,9 +112,15 @@
       "salePrice": 0,
       "category": "رمضان",
       "desc": "نجمة خشب محفور عليها دعاء، وبتعليقة مكرمية بشراشيب.\nبتتحط لوحدها أو مع غيرها في زينة رمضان.\nالطول تقريبًا ٦٠ سم.",
-      "sizes": ["مقاس واحد"],
-      "colors": ["خشب طبيعي"],
-      "images": ["https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/stars.jpg"],
+      "sizes": [
+        "مقاس واحد"
+      ],
+      "colors": [
+        "خشب طبيعي"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/stars.jpg"
+      ],
       "hidden": false
     },
     {
@@ -69,9 +130,17 @@
       "salePrice": 0,
       "category": "بالطلب",
       "desc": "لوحة اسم أو جملة قصيرة بخط عربي على خشب، ومعلقة مكرمية تحتها.\nبتتعمل بالاسم اللي تحدده إنت.\nاكتب الاسم في الملاحظة وقت الأوردر.",
-      "sizes": ["٣٠ سم", "٤٠ سم"],
-      "colors": ["ذهبي", "فضي"],
-      "images": ["https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/name-plaque.jpg"],
+      "sizes": [
+        "٣٠ سم",
+        "٤٠ سم"
+      ],
+      "colors": [
+        "ذهبي",
+        "فضي"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/name-plaque.jpg"
+      ],
       "hidden": false
     },
     {
@@ -81,9 +150,16 @@
       "salePrice": 0,
       "category": "رمضان",
       "desc": "طقم زينة رمضان كامل: دريم كاتشر بنور، هلال ونجمة، مرايا مكرمية، وصندوق الكعبة.\nبيتظبط على حسب المساحة عندك.\nالسعر للطقم كله، وبيتفق على التفاصيل بعد الأوردر.",
-      "sizes": ["طقم كامل"],
-      "colors": ["كريمي", "بيج"],
-      "images": ["https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/ramadan-set.jpg"],
+      "sizes": [
+        "طقم كامل"
+      ],
+      "colors": [
+        "كريمي",
+        "بيج"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/a7medgamy-blip/macramito/main/img/products/ramadan-set.jpg"
+      ],
       "hidden": false
     }
   ]
